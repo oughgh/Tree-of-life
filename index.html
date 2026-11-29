@@ -418,8 +418,8 @@ try{const t=localStorage.getItem("tax");if(t)setTax(JSON.parse(t))}catch(e){}
 try{const o=JSON.parse(localStorage.getItem("oth")||"{}");Object.keys(o).forEach(k=>setOth(o[k],k))}catch(e){}
 try{const t=localStorage.getItem("mam");if(t)setMam(JSON.parse(t))}catch(e){}
 enumP=loadEnum();enumP.then(fillCo).catch(()=>{});fillCo();render();
-fetch("clements.csv").then(r=>r.ok?r.text():null).then(t=>{if(t&&t.length>1000&&!/^\s*<(!doctype|html)/i.test(t))loadAny(t,true)}).catch(()=>{});
 fetch("wiki_ranks.json").then(r=>r.ok?r.json():null).then(j=>{if(j){WKR=j;render()}}).catch(()=>{});
-["amphibians.csv","reptiles.csv","fish.csv","odonata.csv","butterflies.csv"].forEach(f=>fetch(f).then(r=>r.ok?r.text():null).then(t=>{if(t&&t.length>1000&&!/^\s*<(!doctype|html)/i.test(t))loadAny(t,true,f)}).catch(()=>{}));
-fetch("mdd.csv").then(r=>r.ok?r.text():null).then(t=>{if(t&&t.length>1000&&!/^\s*<(!doctype|html)/i.test(t))loadAny(t,true)}).catch(()=>{});
+const DEFAULT_FILES=["clements.csv","mdd.csv","amphibians.csv","reptiles.csv","fish.csv","insects.csv","odonata.csv","butterflies.csv"];
+function loadFile(f){fetch(f).then(r=>r.ok?r.text():null).then(t=>{if(t&&t.length>1000&&!/^\s*<(!doctype|html)/i.test(t))loadAny(t,true,f)}).catch(()=>{})}
+fetch("files.json").then(r=>r.ok?r.json():null).then(j=>Array.isArray(j)&&j.length?j:DEFAULT_FILES).catch(()=>DEFAULT_FILES).then(list=>list.filter(f=>typeof f==="string"&&/^[\w.\-]+\.csv$/.test(f)).forEach(loadFile));
 </script></body></html>
