@@ -172,7 +172,7 @@ function build(items,ranks,lvl,path,hide){const box=document.createElement("div"
   h.onclick=()=>{if(lpActive)return;forceA=key;ov.set(key,!open);if(!open)autoOpen(kids,ranks.slice(1),key);render()};
   lp(h,()=>{const ks=[];walk(kids,ranks.slice(1),key,ks);const all=ks.length>0&&ks.every(k=>ov.get(k)===true);ks.forEach(k=>ov.set(k,!all));ov.set(key,true);forceA=key;notify((all?"Collapsed everything below ":"Expanded everything below ")+label+" ("+kids.length+" species)");render()});
   w.append(h);if(open)w.append(build(kids,ranks.slice(1),lvl+1,key,hide));box.append(w)});
- const pk=path.replace(/\/·/g,"");if(PH[pk]&&!filtering()&&G.some(g=>g[0]!==""))PH[pk].filter(([n])=>!G.some(g=>g[0]===n)).forEach(([n,t])=>{const w=document.createElement("div");w.className="n";w.innerHTML=`<div class="h pl"><span class="rk">${name}</span><b>${n}</b><span class="${t}">${t==="soon"?"(coming soon)":"(lol nope)"}</span><a href="https://en.wikipedia.org/wiki/${encodeURIComponent(n)}" target="_blank" rel="noopener">Wikipedia</a></div>`;box.append(w)});
+ const pk=path.replace(/\/·/g,"");if(PH[pk]&&!filtering()&&G.some(g=>g[0]!==""))PH[pk].filter(([n])=>!G.some(g=>g[0]===n||g[0]===PHALT[n])).forEach(([n,t])=>{const w=document.createElement("div");w.className="n";w.innerHTML=`<div class="h pl"><span class="rk">${name}</span><b>${n}</b><span class="${t}">${t==="soon"?"(coming soon)":"(lol nope)"}</span><a href="https://en.wikipedia.org/wiki/${encodeURIComponent(n)}" target="_blank" rel="noopener">Wikipedia</a></div>`;box.append(w)});
  return box}
 let forceA=null;
 function render(){const w=$("wrap"),wr=w.getBoundingClientRect(),wt=wr.top,wb=wr.bottom,st=w.scrollTop;let a=null,off=0,last=null,lo=0;
@@ -366,6 +366,7 @@ document.addEventListener("click",async e=>{const a=e.target.closest&&e.target.c
   w.location.href="https://www.inaturalist.org/taxa/"+INAT[s]}catch(x){w.location.href=a.href}});
 // ---- Amphibians & other groups, placeholders for the rest of the tree of life ----
 const needsGB=d=>d.cl!=="Mammalia"&&!d.lc;const VALID=new Set([...Object.values(CC),...Object.keys(OC),"GLB"]);
+const PHALT={Phasmatodea:"Phasmida"};   // names GBIF uses for the same group
 const PRK={"":"Kingdom","/Animalia":"Phylum","/Animalia/Chordata":"Class"};
 const PH={"":[["Plantae","soon"],["Fungi","soon"],["Protozoa","nope"],["Chromista","nope"],["Bacteria","nope"],["Archaea","nope"]],
 "/Animalia":["Arthropoda","Mollusca","Annelida","Cnidaria","Echinodermata","Nematoda","Platyhelminthes","Porifera","Rotifera","Bryozoa","Tardigrada","Nemertea","Ctenophora","Brachiopoda","Chaetognatha","Onychophora","Placozoa"].map(n=>[n,"soon"]),
